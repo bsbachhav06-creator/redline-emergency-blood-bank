@@ -1,0 +1,200 @@
+.depth-carousel {
+  position: relative;
+  isolation: isolate;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 410px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: var(--dc-perspective, 1400px);
+  perspective-origin: 50% 50%;
+  touch-action: pan-y;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  overflow: hidden;
+}
+
+.depth-carousel:active {
+  cursor: grabbing;
+}
+
+.depth-carousel:focus-visible {
+  outline: 2px solid #991b1b;
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.depth-carousel__stage {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.depth-carousel__card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: center center;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow:
+    0 24px 48px -18px rgba(15, 23, 42, 0.16),
+    0 8px 18px -10px rgba(15, 23, 42, 0.1);
+  will-change: transform, opacity, filter;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+
+.depth-carousel__card.is-active {
+  border-color: #f87171;
+  box-shadow:
+    0 28px 56px -18px rgba(185, 28, 28, 0.22),
+    0 10px 22px -10px rgba(185, 28, 28, 0.14);
+}
+
+html.dark .depth-carousel__card {
+  background: #131314;
+  border-color: #262626;
+  box-shadow:
+    0 30px 60px -20px rgba(0, 0, 0, 0.78),
+    0 8px 20px -10px rgba(0, 0, 0, 0.6);
+}
+
+html.dark .depth-carousel__card.is-active {
+  background: #171315;
+  border-color: rgba(244, 63, 94, 0.65);
+  box-shadow:
+    0 30px 60px -18px rgba(225, 29, 72, 0.28),
+    0 10px 24px -10px rgba(0, 0, 0, 0.75);
+}
+
+.depth-carousel__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.depth-carousel__tint {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+.depth-carousel__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3000;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  color: #0f172a;
+  cursor: pointer;
+  box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.18);
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.depth-carousel__arrow:hover {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #991b1b;
+}
+
+html.dark .depth-carousel__arrow {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(20, 20, 22, 0.72);
+  color: #f5f5f5;
+  box-shadow: 0 8px 22px -8px rgba(0, 0, 0, 0.7);
+}
+
+html.dark .depth-carousel__arrow:hover {
+  background: rgba(36, 20, 24, 0.9);
+  border-color: rgba(244, 63, 94, 0.55);
+  color: #fda4af;
+}
+
+.depth-carousel__arrow:active {
+  transform: translateY(-50%) scale(0.94);
+}
+
+.depth-carousel__arrow--prev {
+  left: 16px;
+}
+
+.depth-carousel__arrow--next {
+  right: 16px;
+}
+
+.depth-carousel__dots {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3000;
+  display: flex;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px);
+}
+
+html.dark .depth-carousel__dots {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(18, 18, 20, 0.72);
+}
+
+.depth-carousel__dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: #cbd5e1;
+  cursor: pointer;
+  transition:
+    width 0.25s ease,
+    background 0.25s ease;
+}
+
+.depth-carousel__dot.is-active {
+  width: 20px;
+  background: #991b1b;
+}
+
+html.dark .depth-carousel__dot {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+html.dark .depth-carousel__dot.is-active {
+  background: #f43f5e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .depth-carousel__card {
+    will-change: auto;
+  }
+  .depth-carousel__arrow,
+  .depth-carousel__dot {
+    transition: none;
+  }
+}
