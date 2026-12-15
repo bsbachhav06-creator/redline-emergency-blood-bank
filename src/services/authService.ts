@@ -274,28 +274,6 @@ export const authService = {
     return session;
   },
 
-  async loginWithGoogle(idToken: string): Promise<AuthSession> {
-    const response = await apiClient.post<LoginApiResponse>(
-      API_ENDPOINTS.auth.google,
-      { id_token: idToken },
-      { skipAuth: true },
-    );
-
-    const expiresAt =
-      typeof response.expiresAt === 'number'
-        ? response.expiresAt
-        : Date.now() + (response.expiresInSeconds ? response.expiresInSeconds * 1000 : DEFAULT_SESSION_TTL_MS);
-
-    const session: AuthSession = {
-      token: response.token,
-      expiresAt,
-      user: response.user,
-      mode: 'live',
-    };
-    writeStoredSession(session);
-    return session;
-  },
-
   async verifyCurrentSession(): Promise<AuthUser | null> {
     const session = this.getSession();
     if (!session || this.isSessionExpired(session)) {
